@@ -1,5 +1,5 @@
-const version="saude-shell-670cfeba-4639-4ae2-8ec4-dcf44fe1d602",files=["./","./alquimia-180.png","./alquimia-192.png","./alquimia-512.png","./index.html","./manifest.webmanifest","./metadata.json","./_expo/static/css/alchemy-eef02798b83506cb0709c796f80bf730.css","./_expo/static/css/style-8560828074a5851e2cdfb87576fc52f9.css","./_expo/static/js/web/index-371ecf7f5169fb46da2f65762f841c1c.js"]
+const version="alquimia-shell-f1f93730-bab4-4c2d-9cff-14a418bbe02f",files=["./","./alquimia-180.png","./alquimia-192.png","./alquimia-512.png","./index.html","./manifest.webmanifest","./metadata.json","./_expo/static/css/alchemy-eef02798b83506cb0709c796f80bf730.css","./_expo/static/css/style-8560828074a5851e2cdfb87576fc52f9.css","./_expo/static/js/web/index-beb7dd47dc6bb44031ce68af776bc5dc.js"]
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(f=>new Request(f,{cache:"reload"})))))
 self.onmessage=e=>{if(e.data==="atualizar-agora")e.waitUntil(self.skipWaiting())}
-self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("saude-shell-")&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
+self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("alquimia-shell-")&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{if(e.request.method==='GET'&&files.some(f=>new URL(f,self.registration.scope).href===e.request.url))e.respondWith(caches.open(version).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))}
